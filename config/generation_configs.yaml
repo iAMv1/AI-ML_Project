@@ -1,0 +1,50 @@
+# Drug Generation Model Configurations
+molecular_vae:
+  input_dim: 120
+  hidden_dim: 256
+  latent_dim: 56
+  max_length: 120
+  vocab_size: 65
+  
+  # Training parameters
+  batch_size: 32
+  learning_rate: 1e-3
+  beta: 0.1  # KL divergence weight
+  epochs: 100
+
+molecular_gan:
+  generator:
+    input_dim: 100  # noise dimension
+    hidden_dims: [256, 512, 256]
+    output_dim: 120
+  
+  discriminator:
+    input_dim: 120
+    hidden_dims: [256, 512, 256]
+    output_dim: 1
+  
+  # Training parameters
+  batch_size: 64
+  g_lr: 2e-4
+  d_lr: 2e-4
+  beta1: 0.5
+  epochs: 200
+
+# Target-specific generation
+conditional_generation:
+  use_protein_conditioning: true
+  protein_encoder_dim: 1280
+  condition_fusion_dim: 128
+  
+# Generation parameters
+sampling:
+  temperature: 0.8
+  num_samples: 1000
+  diversity_penalty: 0.1
+  
+# Filtering and optimization
+post_processing:
+  drug_likeness_filter: true
+  diversity_threshold: 0.3
+  affinity_threshold: 7.0
+  synthetic_accessibility_filter: true

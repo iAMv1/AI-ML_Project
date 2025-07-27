@@ -1,0 +1,47 @@
+# ESM2 LoRA Configuration
+esm2_lora:
+  model_name: "facebook/esm2_t6_8M_UR50D"
+  task_type: "FEATURE_EXTRACTION"
+  r: 8
+  lora_alpha: 16
+  target_modules: ["query", "value"]
+  lora_dropout: 0.1
+  bias: "none"
+  hidden_dim: 320
+  output_dim: 1
+
+# ESM2 QLoRA Configuration  
+esm2_qlora:
+  model_name: "facebook/esm2_t6_8M_UR50D"
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_quant_type: "nf4"
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_use_double_quant: true
+  lora:
+    task_type: "FEATURE_EXTRACTION"
+    r: 8
+    lora_alpha: 16
+    target_modules: ["query", "value"]
+    lora_dropout: 0.1
+    bias: "none"
+  hidden_dim: 320
+  output_dim: 1
+
+# Enhanced DoubleSG-DTA Configuration
+doublesg_enhanced:
+  drug_input_dim: 78
+  protein_input_dim: 26
+  hidden_dim: 128
+  num_gnn_layers: 2
+  num_cnn_layers: 3
+  cnn_filters: [64, 128, 256]
+  cnn_kernel_sizes: [8, 5, 3]
+  dropout: 0.2
+  output_dim: 1
+
+# Ensemble Configuration
+ensemble:
+  voting_type: "soft"
+  weights: [0.33, 0.33, 0.34]
+  temperature: 1.0

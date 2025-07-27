@@ -1,0 +1,55 @@
+# Training Configuration
+training:
+  # Data
+  batch_size: 8
+  max_sequence_length: 1000
+  max_smiles_length: 100
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  
+  # Optimization
+  learning_rate: 2e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  max_epochs: 10
+  gradient_clip_norm: 1.0
+  
+  # Memory Optimization
+  gradient_checkpointing: true
+  mixed_precision: true
+  cpu_offload: true
+  
+  # Logging
+  log_interval: 10
+  eval_interval: 100
+  save_interval: 500
+  
+  # Early Stopping
+  patience: 5
+  min_delta: 0.001
+
+# Data Processing Configuration
+data:
+  bindingdb_subsets:
+    - "BindingDB_BindingDB_Articles_202507_tsv.zip"
+    - "BindingDB_Covid-19_202507_tsv.zip" 
+    - "BindingDB_PubChem_202507_tsv.zip"
+  
+  filtering:
+    max_protein_length: 1000
+    max_smiles_length: 100
+    min_affinity: 0.0
+    max_affinity: 15.0
+  
+  preprocessing:
+    normalize_affinity: true
+    remove_duplicates: true
+    random_seed: 42
+
+# Hardware Configuration
+hardware:
+  max_gpu_memory_gb: 8
+  system_memory_gb: 32
+  num_workers: 4
+  pin_memory: true
