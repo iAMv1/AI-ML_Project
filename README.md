@@ -1,49 +1,62 @@
-# Enhanced Drug-Target Affinity (DTA) Prediction Project
+# Drug-Target Affinity (DTA) Prediction
 
-A comprehensive framework for drug-target affinity prediction using state-of-the-art protein language models and memory-efficient training techniques.
+A clean, efficient framework for drug-target affinity prediction using protein language models and memory-efficient training.
 
 ## Features
 
-- **Multiple Model Architectures**: ESM2 with LoRA/QLoRA, Enhanced DoubleSG-DTA, and ensemble methods
-- **Memory-Efficient Training**: DeepSpeed integration and gradient checkpointing
-- **Comprehensive Data Pipeline**: BindingDB integration with preprocessing and caching
-- **Robust Evaluation**: Multiple metrics and cross-validation support
-- **Production Ready**: Inference API and model serving capabilities
+- **Multiple Model Architectures**: ESM2 with LoRA/QLoRA, Enhanced DoubleSG-DTA, ensemble methods
+- **Memory-Efficient Training**: Gradient checkpointing and quantization support
+- **Complete Data Pipeline**: BindingDB integration with preprocessing
+- **Production Ready**: Inference API and comprehensive evaluation metrics
 
 ## Quick Start
 
-1. **Setup Environment**:
-   ```bash
-   bash scripts/setup_environment.sh
-   ```
+```bash
+# 1. Setup environment
+bash scripts/setup_environment.sh
 
-2. **Download and Preprocess Data**:
-   ```bash
-   python scripts/download_data.py
-   python scripts/preprocess_data.py
-   ```
+# 2. Check system and dependencies
+python scripts/check_system.py
 
-3. **Train Models**:
-   ```bash
-   # ESM2 with LoRA
-   python scripts/train_esm2_lora.py
-   
-   # ESM2 with QLoRA
-   python scripts/train_esm2_qlora.py
-   
-   # Enhanced DoubleSG-DTA
-   python scripts/train_doublesg.py
-   ```
+# 3. Download and preprocess data
+python scripts/download_data.py
+python scripts/preprocess_data.py
 
-4. **Evaluate and Run Inference**:
-   ```bash
-   python scripts/evaluate_models.py
-   python scripts/run_inference.py
-   ```
+# 4. Train models
+python scripts/train_esm2_lora.py    # ESM2 with LoRA
+python scripts/train_esm2_qlora.py   # ESM2 with QLoRA
+python scripts/train_doublesg.py     # Enhanced DoubleSG-DTA
+
+# 5. Evaluate and run inference
+python scripts/evaluate_models.py
+python scripts/run_inference.py
+```
 
 ## Project Structure
 
-See the detailed project structure in the repository for information about each component.
+```
+├── src/                    # Source code
+│   ├── data/              # Data processing modules
+│   ├── models/            # Model implementations
+│   ├── training/          # Training utilities
+│   ├── inference/         # Inference modules
+│   └── utils/             # Utility functions
+├── scripts/               # Executable scripts
+├── tests/                 # Unit tests
+├── notebooks/             # Jupyter notebooks
+├── docs/                  # Documentation
+├── config/                # Configuration files
+└── data/                  # Data directories
+```
+
+## Requirements
+
+- Python 3.11+
+- PyTorch 2.1+, Transformers 4.42+, PEFT 0.10+
+- RDKit, Biotite (molecular/protein processing)
+- CUDA 11.8+ (for GPU support)
+
+Download BindingDB data: [BindingDB_All_2D_202507_sdf.zip](https://www.bindingdb.org/rwd/bind/chemsearch/marvin/SDFdownload.jsp?download_file=/rwd/bind/downloads/BindingDB_All_2D_202507_sdf.zip)
 
 ## Documentation
 
@@ -52,18 +65,6 @@ See the detailed project structure in the repository for information about each 
 - [Model Details](docs/model_details.md)
 - [API Reference](docs/api_reference.md)
 
-## Requirements
-
-- Python 3.11+
-- PyTorch 2.1+
-- Transformers 4.42+
-- DeepSpeed 0.14+
-- PEFT 0.10+ (for LoRA/QLoRA)
-- RDKit
-- Biotite
-- CUDA 11.8+ (for GPU support)
-- Download BindingDB data -[text](https://www.bindingdb.org/rwd/bind/chemsearch/marvin/SDFdownload.jsp?download_file=/rwd/bind/downloads/BindingDB_All_2D_202507_sdf.zip)
-
 ## License
 
-MIT License - see LICENSE file for details.
+MIT License
