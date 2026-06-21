@@ -4,31 +4,31 @@ This reference summarizes key modules and script entry points.
 
 ## Package modules
 
-## `src.data`
+### `src.data`
 
 - `dataset.py`: dataset loading and dataloader creation
 - `preprocessor.py`: preprocessing pipeline for raw BindingDB-style data
 - `download_bindingdb.py`: data retrieval helpers
 
-## `src.models`
+### `src.models`
 
 - `esm2_lora.py`: ESM2 model with LoRA adapters
 - `esm2_qlora.py`: quantized ESM2 variant for lower memory use
 - `doublesg_enhanced.py`: enhanced DoubleSG architecture
 - `ensemble.py`: combining predictions from multiple models
 
-## `src.training`
+### `src.training`
 
 - `trainer.py`: training loop orchestration
 - `metrics.py`: core metric calculations
 - `memory_efficient.py`: memory optimization helpers
 
-## `src.inference`
+### `src.inference`
 
 - `predictor.py`: single-model prediction interface
 - `ensemble_predictor.py`: ensemble inference interface
 
-## `src.generation`
+### `src.generation`
 
 - `drug_generator.py`, `gan_generator.py`, `molecular_vae.py`: molecule generation workflows
 
