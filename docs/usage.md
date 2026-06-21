@@ -2,19 +2,19 @@
 
 ## End-to-end workflow
 
-## 1) Download data
+## 1. Download data
 
 ```bash
 python scripts/download_data.py
 ```
 
-## 2) Preprocess data
+## 2. Preprocess data
 
 ```bash
 python scripts/preprocess_data.py
 ```
 
-## 3) Train model variants
+## 3. Train model variants
 
 ```bash
 python scripts/train_esm2_lora.py
@@ -23,19 +23,19 @@ python scripts/train_doublesg.py
 python scripts/train_ensemble.py
 ```
 
-## 4) Evaluate
+## 4. Evaluate
 
 ```bash
 python scripts/evaluate_models.py
 ```
 
-## 5) Run inference
+## 5. Run inference
 
 ```bash
 python scripts/run_inference.py
 ```
 
-## 6) Benchmark
+## 6. Benchmark
 
 ```bash
 python scripts/benchmark_models.py

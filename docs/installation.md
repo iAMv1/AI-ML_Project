@@ -10,18 +10,18 @@
 ## Recommended setup
 
 ```bash
-# 1) Clone and enter repository
+# 1. Clone and enter repository
 git clone <repository-url>
 cd AI-ML_Project
 
-# 2) Create environment
+# 2. Create environment
 conda env create -f environment.yml
 conda activate enhanced_dta_8gb
 
-# 3) Install Python package requirements
+# 3. Install Python package requirements
 pip install -r requirements.txt
 
-# 4) Verify dependency health
+# 4. Verify dependency health
 python scripts/check_dependencies.py
 ```
 
