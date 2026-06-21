@@ -1,18 +1,28 @@
 # Model Details
-# Model Details
 
-## ESM2-QLoRA
-- Transformer-based protein encoder
-- QLoRA enables 4-bit quantized fine-tuning
-- Good for memory-limited GPUs
+## ESM2 + LoRA
 
-## ESM2-LoRA
-- Standard LoRA (no quantization)
-- Higher accuracy but higher memory usage
+- Uses ESM2 protein representations with low-rank adaptation layers.
+- Good baseline when memory is available and stable quality is needed.
 
-## DoubleSG-Enhanced
-- Enhanced Drug GNN + Protein CNN/Attention
-- Specialized for DTA regression
+## ESM2 + QLoRA
+
+- Quantized fine-tuning path for lower VRAM usage.
+- Best fit for constrained hardware and wider experimentation.
+
+## DoubleSG Enhanced
+
+- Specialized DTA model blending molecular and protein features.
+- Useful when graph/molecular inductive bias is important.
 
 ## Ensemble
-- Memory-efficient weighted or meta-stacked ensemble of above three
+
+- Combines multiple trained models for improved robustness.
+- Recommended for final evaluation and deployment candidates.
+
+## Selection guidance
+
+- Start: ESM2 LoRA
+- Limited GPU memory: ESM2 QLoRA
+- Architecture diversity: DoubleSG Enhanced
+- Best final accuracy target: Ensemble
